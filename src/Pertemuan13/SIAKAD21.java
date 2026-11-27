@@ -7,7 +7,7 @@ public class SIAKAD21 {
     int jmlMhs, jmlMatkul;
 
     do {
-      System.out.print("Jumlah mahasiswa: ");
+      System.out.print("Jumlah mahasiswa : ");
       jmlMhs = raysha.nextInt();
     } while (jmlMhs < 1);
 
