@@ -4,8 +4,19 @@ import java.util.Scanner;
 public class SIAKAD21 {
   public static void main(String[] args) {
     Scanner raysha = new Scanner(System.in);
-    int[][] nilai = new int[4][3];
+    int jmlMhs, jmlMatkul;
 
+    do {
+      System.out.print("Jumlah mahasiswa: ");
+      jmlMhs = raysha.nextInt();
+    } while (jmlMhs < 1);
+
+    do {
+      System.out.print("Jumlah mata kuliah: ");
+      jmlMatkul = raysha.nextInt();
+    } while (jmlMatkul < 1);
+
+    int[][] nilai = new int[jmlMhs][jmlMatkul];
     for (int i = 0; i < nilai.length; i++) {
       System.out.println("Input nilai mahasiswa ke-" + (i + 1));
       double totalPerSiswa = 0;
