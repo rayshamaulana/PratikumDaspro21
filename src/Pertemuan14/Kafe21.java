@@ -23,20 +23,61 @@ public class Kafe21 {
     public static int jumlahMenu(){
         return 6;
     }
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+    int persen = 0;
+
+    if (kodePromo.equals("DISKON50")) {
+        persen = 50;
+    } else if (kodePromo.equals("DISKON30")) {
+        persen = 30;
+    } else {
+        System.out.println("Kode promo invalid");
+    }
+
+    if (isMember) {
+        persen += 10;
+    }
+
+    return total * persen / 100;
+}
     public static void main(String[] args) {
         Scanner raysha = new Scanner(System.in);
-        Menu("Andi", true);
+        String nama = "Andi";
+        boolean member = true;
 
-        System.out.println("Jumlah menu yang tersedia : " + jumlahMenu());
+        Menu(nama, member);
 
-        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
-        int pilihanMenu = raysha.nextInt();
+        int totalBayar = 0;
+
+        while (true) {
+
+            System.out.print("\nMasukkan nomor menu (0 untuk selesai): ");
+            int pilihanMenu = raysha.nextInt();
+
+        if (pilihanMenu == 0) {
+            break;
+        }
+
+        if (pilihanMenu < 1 || pilihanMenu > 6) {
+            System.out.println("Menu tidak tersedia");
+            continue;
+        }
+
         System.out.print("Masukkan jumlah item yang ingin dipesan: ");
         int banyakItem = raysha.nextInt();
 
-        int totalBayar = hitungTotalHarga21(pilihanMenu, banyakItem);
+        totalBayar += hitungTotalHarga21(pilihanMenu, banyakItem);
+    }
 
-        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
-        raysha.close();
+    System.out.print("Masukkan kode promo: ");
+    String kodePromo = raysha.next();
+
+    int diskon = hitungDiskon(totalBayar, kodePromo, member);
+    int totalAkhir = totalBayar - diskon;
+
+    System.out.println("\nTotal harga     : Rp" + totalBayar);
+    System.out.println("Diskon          : Rp" + diskon);
+    System.out.println("Total dibayar   : Rp" + totalAkhir);
+    raysha.close();
     }
 }
